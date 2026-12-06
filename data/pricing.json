@@ -1,21 +1,14 @@
 {
-  "schema_version": "1.0.0",
   "dataset": "workflow-automation-tco",
   "maintainer": "LabDiv (https://labdiv.com)",
-  "verified_at_utc": "2026-12-04T18:00:00Z",
-  "currency": "USD",
-  "fx_fallback": {
-    "USD": 1.0,
-    "EUR": 0.92,
-    "GBP": 0.79
-  },
+  "license": "MIT",
+  "base_currency": "USD",
   "vendors": {
     "zapier": {
       "name": "Zapier",
       "unit": "task",
-      "billing_notes": "Each action step after the trigger consumes 1 task. Polling triggers and built-in filters may vary by plan.",
+      "billing_formula": "steps - 1 per run",
       "source_url": "https://zapier.com/pricing",
-      "annual_discount_factor": 0.67,
       "tiers": [
         { "plan": "Professional 750", "tasks": 750, "monthly_usd": 29.99, "annual_monthly_usd": 19.99 },
         { "plan": "Professional 2K", "tasks": 2000, "monthly_usd": 73.50, "annual_monthly_usd": 49.00 },
@@ -33,9 +26,8 @@
     "make": {
       "name": "Make.com",
       "unit": "operation",
-      "billing_notes": "Every module execution—including triggers, routers, and iterators—counts as 1 operation.",
+      "billing_formula": "all steps per run",
       "source_url": "https://www.make.com/en/pricing",
-      "annual_discount_factor": 0.85,
       "tiers": [
         { "plan": "Core 10K", "operations": 10000, "monthly_usd": 10.59, "annual_monthly_usd": 9.00 },
         { "plan": "Pro 10K", "operations": 10000, "monthly_usd": 18.82, "annual_monthly_usd": 16.00 },
@@ -47,16 +39,15 @@
       ]
     },
     "n8n_self_hosted": {
-      "name": "Self-Hosted n8n (VPS)",
+      "name": "Self-Hosted n8n",
       "unit": "server_capacity",
-      "billing_notes": "Flat infrastructure cost under n8n Sustainable Use License. Scales by RAM/vCPU and architecture (SQLite -> PostgreSQL -> Redis Queue Mode).",
-      "source_url": "https://docs.n8n.io/hosting/",
       "backup_addon_usd": 4.00,
+      "source_url": "https://docs.n8n.io/hosting/",
       "tiers": [
-        { "profile": "Single Node (SQLite)", "max_monthly_runs": 18000, "specs": "2 vCPU · 4 GB RAM", "monthly_usd": 6.00 },
-        { "profile": "Production (PostgreSQL 16)", "max_monthly_runs": 55000, "specs": "4 vCPU · 8 GB RAM", "monthly_usd": 12.00 },
-        { "profile": "Queue Mode (Redis + Workers)", "max_monthly_runs": 250000, "specs": "8 vCPU · 16 GB RAM", "monthly_usd": 24.00 },
-        { "profile": "High-Volume Cluster", "max_monthly_runs": 1000000, "specs": "16 vCPU · 32 GB RAM", "monthly_usd": 48.00 }
+        { "profile": "Single Node (SQLite)", "max_monthly_runs": 18000, "specs": "2 vCPU / 4 GB RAM", "monthly_usd": 6.00 },
+        { "profile": "Production (PostgreSQL)", "max_monthly_runs": 55000, "specs": "4 vCPU / 8 GB RAM", "monthly_usd": 12.00 },
+        { "profile": "Queue Mode (Redis)", "max_monthly_runs": 250000, "specs": "8 vCPU / 16 GB RAM", "monthly_usd": 24.00 },
+        { "profile": "High-Volume Cluster", "max_monthly_runs": 1000000, "specs": "16 vCPU / 32 GB RAM", "monthly_usd": 48.00 }
       ]
     }
   }
