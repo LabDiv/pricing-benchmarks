@@ -1,24 +1,38 @@
-# LabDiv — Open Pricing Benchmarks
+LabDiv: Open Pricing Benchmarks (MIT)
 
-Machine-readable, auditable pricing datasets powering the zero-dependency TCO calculators at **[labdiv.com](https://labdiv.com)**.
+Structured, machine-readable pricing datasets (JSON) and historical metering diffs powering the client-side utilities at https://labdiv.com.
 
-- **Live TCO Calculator (#001):** https://labdiv.com/tools/automation-tco
-- **Raw JSON Endpoint:** `data/pricing.json`
-- **License:** MIT (open data and verifiable math)
+Live Lab and Utilities: https://labdiv.com
+Raw Dataset Endpoint: data/pricing.json
+License: MIT (Open data and transparent unit-economics formulas)
 
-## Repository Structure
+Repository Structure
 
-- `data/pricing.json` — Verified SaaS, automation, and VPS pricing tiers
-- `CHANGELOG.md` — Timestamped log of vendor price & tier changes
-- `CONTRIBUTING.md` — Verification rules for submitting pricing updates
-- `LICENSE` — MIT License
+data/pricing.json - Public list pricing tiers across automation, AI inference, GPU compute, cloud egress, and SaaS stacks.
+CHANGELOG.md - Ledger of vendor pricing updates and metering model changes.
+CONTRIBUTING.md - Guidelines for submitting pricing updates and pull requests.
+LICENSE - MIT License.
 
-## Methodology & Verification Standards
+Covered Domains
 
-1. **Public List Pricing Only:** Enterprise custom quotes are excluded unless publicly published.
-2. **Unit Normalization:** Platforms bill on incompatible units (Zapier `tasks`, Make `operations`, self-hosted `compute capacity`). Every dataset preserves the vendor's native billing unit alongside official source URLs.
-3. **Zero Silent Edits:** Every vendor price increase, tier compression, or hidden limit change is recorded in `CHANGELOG.md` with its verification timestamp (`verified_at_utc`).
+Workflow Automation - Action-step, operation, and self-hosted compute tiers across Zapier, Make.com, and n8n.
 
-## Contributing
+LLM Inference and Tokens - Input and output token rates, context caching discounts, and batch API tiers.
 
-Spot a pricing update or silent tier change? Read `CONTRIBUTING.md` and open a Pull Request with a direct link to the vendor's official pricing page.
+Dedicated GPU Compute - Hourly and reserved VRAM pricing for self-hosted open-weights models.
+
+Cloud Egress and Storage - Outbound bandwidth tiers vs. zero-egress storage networks.
+
+SaaS Seat Licensing - Per-user pricing brackets vs. self-hosted infrastructure baselines.
+
+Methodology Standards
+
+Public List Pricing Only: Enterprise custom quotes are excluded unless publicly listed on official vendor pricing pages.
+
+Unit Normalization: Platforms meter on different primitives such as tasks, operations, tokens, or compute capacity. Every dataset preserves the native billing unit alongside official source URLs.
+
+Transparent Diffs: Every vendor price adjustment, tier limit change, or metering update is recorded in CHANGELOG.md with a direct reference link.
+
+Contributing
+
+Spotted a pricing update or tier change? Read CONTRIBUTING.md and open a Pull Request with a direct link to the vendor's official pricing page.
